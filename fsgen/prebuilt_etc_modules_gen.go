@@ -276,11 +276,11 @@ func createPrebuiltEtcModulesInDirectory(ctx android.LoadHookContext, partition,
 			})
 		}
 
-
 		modulePropsPtr.Srcs = srcBaseFiles
 		dsts := proptools.NewConfigurable[[]string](nil, nil)
 		for _, installBaseFile := range installBaseFiles {
 			dsts.AppendSimpleValue([]string{filepath.Join(destDir, installBaseFile)})
+
 		}
 
 		propsList = append(propsList, &etc.PrebuiltDstsProperties{
@@ -315,6 +315,10 @@ func createPrebuiltEtcModulesInDirectory(ctx android.LoadHookContext, partition,
 				Dsts: dsts,
 			})
 		}
+
+		propsList = append(propsList, &etc.PrebuiltDstsProperties{
+			Dsts: dsts,
+		})
 
 		ctx.CreateModuleInDirectory(etc.PrebuiltAnyFactory, srcDir, propsList...)
 		moduleNames = append(moduleNames, moduleName)
